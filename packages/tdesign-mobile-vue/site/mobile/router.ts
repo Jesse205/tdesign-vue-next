@@ -1,5 +1,9 @@
 import { RouteRecordRaw, createRouter, createWebHashHistory } from 'vue-router';
 import Home from './components/home.vue';
+import Pr7197Overview from './pr7197/Overview.vue';
+import Pr7197FeatureLayout from './pr7197/FeatureLayout.vue';
+import { features as pr7197Features } from './pr7197/features';
+import { demoMap as pr7197DemoMap } from './pr7197/demoMap';
 import siteConfig from '../docs.config';
 
 const { docs } = siteConfig;
@@ -51,10 +55,29 @@ const demoRouteGenerator = (compName: string, demos: string[], title: string) =>
 demoRouteGenerator('side-bar', ['base', 'switch', 'with-icon', 'custom'], 'SideBar');
 demoRouteGenerator('indexes', ['base', 'custom'], 'Indexes');
 
+const pr7197FeatureChildren: RouteRecordRaw[] = pr7197Features.map((item) => ({
+  path: item.id,
+  name: `pr7197-${item.id}`,
+  meta: { title: `PR #7197 · ${item.id}`, featureId: item.id },
+  component: pr7197DemoMap[item.component],
+  props: { feature: item },
+}));
+
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
     component: Home,
+  },
+  {
+    path: '/pr7197/overview',
+    name: 'pr7197-overview',
+    meta: { title: 'PR #7197 测试概览' },
+    component: Pr7197Overview,
+  },
+  {
+    path: '/pr7197',
+    component: Pr7197FeatureLayout,
+    children: pr7197FeatureChildren,
   },
   ...getDocsRoutes(docs),
   ...componentInnerRoutes,
